@@ -80,10 +80,10 @@ body {
 }
 .nav-left, .nav-right { flex: 1; display: flex; }
 .nav-right { justify-content: flex-end; }
-.nav-links { flex: 2; display: flex; gap: 30px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.nav-links { flex: 3; display: flex; gap: clamp(14px, 1.7vw, 30px); justify-content: center; align-items: center; flex-wrap: wrap; }
 .nav-links a {
     color: #e2e8f0; text-decoration: none; font-weight: 500; font-size: 1.05rem;
-    transition: color 0.3s;
+    white-space: nowrap; transition: color 0.3s;
 }
 .nav-links a:hover { color: #8b5cf6; } 
 
@@ -191,6 +191,9 @@ body {
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     width: 100%;
     max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
 }
 
 .about-tagline p {
@@ -199,6 +202,151 @@ body {
     color: #a78bfa;
     margin: 6px 0;
     text-align: center;
+}
+
+/* --- Showreel Section --- */
+.showreel-section {
+    padding: 40px 20px 100px 20px;
+    max-width: 1240px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+}
+
+.reel-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+.reel-main {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #0b1020;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(139, 92, 246, 0.18);
+}
+
+.reel-main iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.reel-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.reel-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    text-align: left;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.reel-item:hover {
+    transform: translateX(6px);
+    border-color: rgba(139, 92, 246, 0.4);
+}
+
+.reel-item.active {
+    border-color: rgba(139, 92, 246, 0.6);
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.2);
+}
+
+.reel-icon {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(139, 92, 246, 0.85);
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+.reel-item.soon .reel-icon {
+    background: rgba(255, 255, 255, 0.06);
+    color: #facc15;
+}
+
+.reel-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.reel-text strong {
+    color: #f8fafc;
+    font-size: 1.05rem;
+}
+
+.reel-text small {
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+.reel-item.soon .reel-text small {
+    color: #facc15;
+}
+
+.reel-status {
+    flex: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #4ade80;
+    white-space: nowrap;
+}
+
+.reel-status::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+    margin-right: 6px;
+    vertical-align: 1px;
+}
+
+.reel-vimeo {
+    margin-top: auto;
+    padding: 6px 4px;
+}
+
+.reel-vimeo a {
+    color: #a78bfa;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.reel-vimeo a:hover {
+    color: #60a5fa;
+}
+
+@media (max-width: 860px) {
+    .reel-layout {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* --- 6. Dynamic Voronoi Physics Engine Stage --- */
@@ -604,6 +752,75 @@ body {
     font-size: 0.8rem;
     color: #a78bfa;
     font-weight: 600;
+}
+
+/* Single featured 3D work (no slider) */
+.single-3d-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+    padding: 20px 0;
+}
+
+.video-thumb.featured-3d {
+    width: 100%;
+    max-width: 760px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+.video-thumb.featured-3d:hover {
+    transform: translateY(-8px);
+}
+
+.featured-3d .thumb-overlay {
+    padding: 22px;
+}
+
+.featured-3d .thumb-overlay h4 {
+    font-size: 1.2rem;
+}
+
+.featured-3d-embed {
+    position: relative;
+    width: 100%;
+    max-width: 860px;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #0b1020;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(139, 92, 246, 0.18);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.featured-3d-embed:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 70px rgba(139, 92, 246, 0.4);
+}
+
+.featured-3d-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.threed-link {
+    text-align: center;
+    margin: 4px 0 0;
+}
+
+.threed-link a {
+    color: #a78bfa;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.threed-link a:hover {
+    color: #60a5fa;
 }
 
 /* --- Video Modal / Lightbox --- */
@@ -1042,6 +1259,11 @@ body {
     .video-thumb {
         width: 240px;
         height: 150px;
+    }
+
+    .video-thumb.featured-3d {
+        width: 100%;
+        height: auto;
     }
 
     .play-btn {
