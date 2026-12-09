@@ -43,6 +43,7 @@
             <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
+            <a href="#showreel">Showreel</a>
             <a href="#work">Work</a>
             <a href="#3d-works">3D Works</a>
             <a href="#experience">Experience</a>
@@ -74,6 +75,7 @@
             </div>
             <div class="social-mini-row">
                 <a href="https://www.linkedin.com/in/muhammed-basil-kt-39840426a/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.imdb.com/name/nm17767361/" target="_blank" rel="noopener" aria-label="IMDb"><i class="fab fa-imdb"></i></a>
                 <a href="#" target="_blank"><i class="fab fa-github"></i></a>
                 <a href="https://www.instagram.com/bazisnap/" target="_blank"><i class="fab fa-instagram"></i></a>
             </div>
@@ -127,6 +129,39 @@
         </div>
     </section>
 
+    <!-- Showreel Section -->
+    <section class="showreel-section cinematic-scroll" id="showreel">
+        <h2 class="section-title">Showreel</h2>
+        <div class="reel-layout">
+            <div class="reel-main">
+                <iframe src="https://player.vimeo.com/video/899002332?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1"
+                        title="Muhammed Basil KT - VFX Showreel"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        loading="lazy"></iframe>
+            </div>
+            <ul class="reel-list">
+                <li class="reel-item active">
+                    <span class="reel-icon"><i class="fas fa-play"></i></span>
+                    <span class="reel-text">
+                        <strong>VFX Showreel</strong>
+                        <small>Roto · Paint · Compositing</small>
+                    </span>
+                    <span class="reel-status">Now playing</span>
+                </li>
+                <li class="reel-item soon">
+                    <span class="reel-icon"><i class="fas fa-hourglass-half"></i></span>
+                    <span class="reel-text">
+                        <strong>New Showreel</strong>
+                        <small>Coming soon</small>
+                    </span>
+                </li>
+                <li class="reel-vimeo">
+                    <a href="https://vimeo.com/899002332" target="_blank" rel="noopener"><i class="fab fa-vimeo-v"></i> Watch on Vimeo</a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
     <!-- Work Gallery Section with Movie Posters + Accordion Project Details -->
     <section class="work-gallery-section cinematic-scroll" id="work">
         <h2 class="section-title">Featured Work</h2>
@@ -134,6 +169,21 @@
         <!-- Movie Posters Looping Gallery (borderless, fade-edge marquee) -->
         <div class="movie-posters-wrapper">
             <div class="movie-posters-track">
+                <!-- New: 2026 -->
+                <div class="movie-poster">
+                    <img src="images/rings_of_power.jpg" alt="The Lord of the Rings: The Rings of Power" class="poster-img">
+                    <div class="poster-overlay">
+                        <h4>The Rings of Power</h4>
+                        <p>Roto / Prep Artist</p>
+                    </div>
+                </div>
+                <div class="movie-poster">
+                    <img src="images/end_of_oak_street.jpg" alt="The End of Oak Street" class="poster-img">
+                    <div class="poster-overlay">
+                        <h4>The End of Oak Street</h4>
+                        <p>Roto / Prep Artist</p>
+                    </div>
+                </div>
                 <!-- Movie 1 -->
                 <div class="movie-poster">
                     <img src="images/The_Running_Man.jpg" alt="The Running Man" class="poster-img">
@@ -177,6 +227,20 @@
 
                 <!-- EXACT DUPLICATE FOR SEAMLESS INFINITE LOOPING -->
                 <div class="movie-poster">
+                    <img src="images/rings_of_power.jpg" alt="The Lord of the Rings: The Rings of Power" class="poster-img">
+                    <div class="poster-overlay">
+                        <h4>The Rings of Power</h4>
+                        <p>Roto / Prep Artist</p>
+                    </div>
+                </div>
+                <div class="movie-poster">
+                    <img src="images/end_of_oak_street.jpg" alt="The End of Oak Street" class="poster-img">
+                    <div class="poster-overlay">
+                        <h4>The End of Oak Street</h4>
+                        <p>Roto / Prep Artist</p>
+                    </div>
+                </div>
+                <div class="movie-poster">
                     <img src="images/The_Running_Man.jpg" alt="The Running Man" class="poster-img">
                     <div class="poster-overlay">
                         <h4>The Running Man</h4>
@@ -218,14 +282,39 @@
         <div class="accordion-tabs">
             <button class="accordion-tab" data-target="ilm-panel">ILM</button>
             <button class="accordion-tab" data-target="dtm-panel">DTM</button>
-            <button class="accordion-tab" data-target="aiml-panel">AI/ML</button>
-            <button class="accordion-tab" data-target="personal-panel">Personal Work</button>
+            <!-- Hidden for now: remove style="display:none" to show again -->
+            <button class="accordion-tab" data-target="aiml-panel" style="display:none">AI/ML</button>
+            <button class="accordion-tab" data-target="personal-panel" style="display:none">Personal Work</button>
         </div>
 
         <!-- ILM Accordion Panel -->
         <div class="accordion-panel" id="ilm-panel">
             <div class="accordion-panel-inner">
                 <div class="gallery-grid">
+
+                    <div class="gallery-card">
+                        <div class="card-image">
+                            <img src="images/rings_of_power.jpg" alt="The Lord of the Rings: The Rings of Power">
+                        </div>
+                        <div class="card-content">
+                            <h3>The Rings of Power</h3>
+                            <p class="card-role">Roto / Prep Artist</p>
+                            <p class="card-studio">Industrial Light & Magic (ILM)</p>
+                            <p class="card-desc">Rotoscoping and plate preparation for an episode of the series, delivering clean, accurate mattes for compositing.</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card">
+                        <div class="card-image">
+                            <img src="images/end_of_oak_street.jpg" alt="The End of Oak Street">
+                        </div>
+                        <div class="card-content">
+                            <h3>The End of Oak Street</h3>
+                            <p class="card-role">Roto / Prep Artist</p>
+                            <p class="card-studio">Industrial Light & Magic (ILM)</p>
+                            <p class="card-desc">Roto and prep work on feature shots, building precise mattes and clean plates for seamless VFX integration.</p>
+                        </div>
+                    </div>
 
                     <div class="gallery-card">
                         <div class="card-image">
@@ -298,7 +387,7 @@
 
                     <div class="gallery-card">
                         <div class="card-image">
-                            <img src="https://placehold.co/400x300/f59e0b/000000?text=Perilloor+Premier" alt="Perilloor Premier League">
+                            <img src="images/perilloor_premier_league.jpg" alt="Perilloor Premier League">
                         </div>
                         <div class="card-content">
                             <h3>Perilloor Premier League</h3>
@@ -310,7 +399,7 @@
 
                     <div class="gallery-card">
                         <div class="card-image">
-                            <img src="https://placehold.co/400x300/06b6d4/000000?text=Kannur+Squad" alt="Kannur Squad">
+                            <img src="images/kannur_squad.jpg" alt="Kannur Squad">
                         </div>
                         <div class="card-content">
                             <h3>Kannur Squad</h3>
@@ -322,7 +411,7 @@
 
                     <div class="gallery-card">
                         <div class="card-image">
-                            <img src="https://placehold.co/400x300/8b5cf6/000000?text=Toby" alt="Toby">
+                            <img src="images/toby.jpg" alt="Toby">
                         </div>
                         <div class="card-content">
                             <h3>Toby</h3>
@@ -336,8 +425,8 @@
             </div>
         </div>
 
-        <!-- AI/ML Accordion Panel -->
-        <div class="accordion-panel" id="aiml-panel">
+        <!-- AI/ML Accordion Panel (hidden for now) -->
+        <div class="accordion-panel" id="aiml-panel" style="display:none">
             <div class="accordion-panel-inner">
                 <div class="gallery-grid">
 
@@ -357,8 +446,8 @@
             </div>
         </div>
 
-        <!-- Personal Work Accordion Panel -->
-        <div class="accordion-panel" id="personal-panel">
+        <!-- Personal Work Accordion Panel (hidden for now) -->
+        <div class="accordion-panel" id="personal-panel" style="display:none">
             <div class="accordion-panel-inner">
                 <div class="gallery-grid">
 
@@ -383,80 +472,15 @@
     <section class="threed-works-section cinematic-scroll" id="3d-works">
         <h2 class="section-title">3D Works</h2>
 
-        <div class="video-marquee-wrapper">
-            <div class="video-marquee-track">
-                <!-- Video 1 -->
-                <div class="video-thumb" data-video="videos/3d-work-1.mp4">
-                    <img src="images/3d-thumbs/thumb-1.jpg" alt="3D Work 1" class="thumb-img">
-                    <div class="play-btn"><i class="fas fa-play"></i></div>
-                    <div class="thumb-overlay">
-                        <h4>Character Rig Breakdown</h4>
-                        <p>3D / Maya</p>
-                    </div>
-                </div>
-                <!-- Video 2 -->
-                <div class="video-thumb" data-video="videos/3d-work-2.mp4">
-                    <img src="images/3d-thumbs/thumb-2.jpg" alt="3D Work 2" class="thumb-img">
-                    <div class="play-btn"><i class="fas fa-play"></i></div>
-                    <div class="thumb-overlay">
-                        <h4>Environment Lighting Study</h4>
-                        <p>3D / Maya</p>
-                    </div>
-                </div>
-                <!-- Video 3 -->
-                <div class="video-thumb" data-video="videos/3d-work-3.mp4">
-                    <img src="images/3d-thumbs/thumb-3.jpg" alt="3D Work 3" class="thumb-img">
-                    <div class="play-btn"><i class="fas fa-play"></i></div>
-                    <div class="thumb-overlay">
-                        <h4>Creature Animation Test</h4>
-                        <p>3D / Maya</p>
-                    </div>
-                </div>
-                <!-- Video 4 -->
-                <div class="video-thumb" data-video="videos/3d-work-4.mp4">
-                    <img src="images/3d-thumbs/thumb-4.jpg" alt="3D Work 4" class="thumb-img">
-                    <div class="play-btn"><i class="fas fa-play"></i></div>
-                    <div class="thumb-overlay">
-                        <h4>Hard Surface Model Turntable</h4>
-                        <p>3D / Maya</p>
-                    </div>
-                </div>
-
-                <!-- EXACT DUPLICATE FOR SEAMLESS INFINITE LOOPING -->
-                <div class="video-thumb" data-video="videos/3d-work-1.mp4">
-                    <img src="images/3d-thumbs/thumb-1.jpg" alt="3D Work 1" class="thumb-img">
-                    <div class="play-btn"><i class="fas fa-play"></i></div>
-                    <div class="thumb-overlay">
-                        <h4>Character Rig Breakdown</h4>
-                        <p>3D / Maya</p>
-                    </div>
-                </div>
-                <div class="video-thumb" data-video="videos/3d-work-2.mp4">
-                    <img src="images/3d-thumbs/thumb-2.jpg" alt="3D Work 2" class="thumb-img">
-                    <div class="play-btn"><i class="fas fa-play"></i></div>
-                    <div class="thumb-overlay">
-                        <h4>Environment Lighting Study</h4>
-                        <p>3D / Maya</p>
-                    </div>
-                </div>
-                <div class="video-thumb" data-video="videos/3d-work-3.mp4">
-                    <img src="images/3d-thumbs/thumb-3.jpg" alt="3D Work 3" class="thumb-img">
-                    <div class="play-btn"><i class="fas fa-play"></i></div>
-                    <div class="thumb-overlay">
-                        <h4>Creature Animation Test</h4>
-                        <p>3D / Maya</p>
-                    </div>
-                </div>
-                <div class="video-thumb" data-video="videos/3d-work-4.mp4">
-                    <img src="images/3d-thumbs/thumb-4.jpg" alt="3D Work 4" class="thumb-img">
-                    <div class="play-btn"><i class="fas fa-play"></i></div>
-                    <div class="thumb-overlay">
-                        <h4>Hard Surface Model Turntable</h4>
-                        <p>3D / Maya</p>
-                    </div>
-                </div>
+        <div class="single-3d-wrap">
+            <div class="featured-3d-embed">
+                <iframe src="https://player.vimeo.com/video/1253995227?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1"
+                        title="3D Work - Muhammed Basil KT"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        loading="lazy"></iframe>
             </div>
         </div>
+        <p class="threed-link"><a href="https://vimeo.com/1253995227" target="_blank" rel="noopener"><i class="fab fa-vimeo-v"></i> Watch on Vimeo</a></p>
     </section>
 
     <!-- Video Modal / Lightbox -->
@@ -719,8 +743,8 @@
             });
         });
 
-        videoModalBackdrop.addEventListener('click', closeVideoModal);
-        videoModalClose.addEventListener('click', closeVideoModal);
+        videoModalBackdrop.addEventListener('click', () => closeVideoModal());
+        videoModalClose.addEventListener('click', () => closeVideoModal());
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && videoModal.classList.contains('active')) {
                 closeVideoModal();
