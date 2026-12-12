@@ -50,7 +50,7 @@
             <a href="#education">Education</a>
         </div>
         <div class="nav-right">
-            <a href="#work" class="nav-btn">View Work</a>
+            <a href="Muhammed_Basil_KT_CV.pdf" class="nav-btn" target="_blank" rel="noopener">Download CV</a>
         </div>
     </nav>
 
@@ -134,29 +134,34 @@
         <h2 class="section-title">Showreel</h2>
         <div class="reel-layout">
             <div class="reel-main">
-                <iframe src="https://player.vimeo.com/video/899002332?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1"
-                        title="Muhammed Basil KT - VFX Showreel"
+                <iframe id="reelPlayer" src="https://player.vimeo.com/video/1254746041?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1"
+                        title="Muhammed Basil KT - VFX Showreel 2026"
                         allow="autoplay; fullscreen; picture-in-picture"
                         loading="lazy"></iframe>
             </div>
             <ul class="reel-list">
-                <li class="reel-item active">
-                    <span class="reel-icon"><i class="fas fa-play"></i></span>
-                    <span class="reel-text">
-                        <strong>VFX Showreel</strong>
-                        <small>Roto · Paint · Compositing</small>
-                    </span>
-                    <span class="reel-status">Now playing</span>
+                <li>
+                    <button type="button" class="reel-item active" data-vimeo="1254746041" data-title="VFX Showreel 2026">
+                        <span class="reel-icon"><i class="fas fa-play"></i></span>
+                        <span class="reel-text">
+                            <strong>VFX Showreel 2026</strong>
+                            <small>Roto · Paint · Prep</small>
+                        </span>
+                        <span class="reel-status">Now playing</span>
+                    </button>
                 </li>
-                <li class="reel-item soon">
-                    <span class="reel-icon"><i class="fas fa-hourglass-half"></i></span>
-                    <span class="reel-text">
-                        <strong>New Showreel</strong>
-                        <small>Coming soon</small>
-                    </span>
+                <li>
+                    <button type="button" class="reel-item" data-vimeo="899002332" data-title="VFX Showreel">
+                        <span class="reel-icon"><i class="fas fa-play"></i></span>
+                        <span class="reel-text">
+                            <strong>Earlier Showreel</strong>
+                            <small>Roto · Paint · Compositing</small>
+                        </span>
+                        <span class="reel-status">Now playing</span>
+                    </button>
                 </li>
                 <li class="reel-vimeo">
-                    <a href="https://vimeo.com/899002332" target="_blank" rel="noopener"><i class="fab fa-vimeo-v"></i> Watch on Vimeo</a>
+                    <a id="reelVimeoLink" href="https://vimeo.com/1254746041" target="_blank" rel="noopener"><i class="fab fa-vimeo-v"></i> Watch on Vimeo</a>
                 </li>
             </ul>
         </div>
@@ -950,6 +955,24 @@
 
             requestAnimationFrame(update);
         }
+    </script>
+    <script>
+        // Showreel list: click a reel to load it into the main player
+        (function () {
+            const player = document.getElementById('reelPlayer');
+            const link = document.getElementById('reelVimeoLink');
+            const items = document.querySelectorAll('.reel-item[data-vimeo]');
+            items.forEach(item => {
+                item.addEventListener('click', () => {
+                    const id = item.getAttribute('data-vimeo');
+                    if (item.classList.contains('active')) return;
+                    player.src = 'https://player.vimeo.com/video/' + id + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1';
+                    player.title = 'Muhammed Basil KT - ' + item.getAttribute('data-title');
+                    link.href = 'https://vimeo.com/' + id;
+                    items.forEach(i => i.classList.toggle('active', i === item));
+                });
+            });
+        })();
     </script>
 </body>
 </html>

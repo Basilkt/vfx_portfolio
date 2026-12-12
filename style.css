@@ -247,7 +247,15 @@ body {
     gap: 14px;
 }
 
+.reel-list li {
+    list-style: none;
+}
+
 .reel-item {
+    width: 100%;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
     display: flex;
     align-items: center;
     gap: 14px;
@@ -309,11 +317,21 @@ body {
 }
 
 .reel-status {
+    display: none;
     flex: none;
     font-size: 0.75rem;
     font-weight: 600;
     color: #4ade80;
     white-space: nowrap;
+}
+
+.reel-item.active .reel-status {
+    display: inline;
+}
+
+.reel-item:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 2px;
 }
 
 .reel-status::before {
